@@ -33,7 +33,16 @@ const TeaserBanner = () => {
     };
   }, []);
 
-  if (loading || !teaser || dismissed) {
+  if (loading) {
+    return (
+      <div
+        className="min-h-[148px] sm:min-h-[88px]"
+        aria-hidden="true"
+      />
+    );
+  }
+
+  if (!teaser || dismissed) {
     return null;
   }
 

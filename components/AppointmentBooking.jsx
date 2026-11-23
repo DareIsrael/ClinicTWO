@@ -287,7 +287,7 @@ export default function AppointmentBooking() {
 
       {/* Step 1: Date Selection */}
       {step === 1 && (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="step-enter max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-xs">
             <div className="p-6">
               <div className="mb-6 pb-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
@@ -361,7 +361,7 @@ export default function AppointmentBooking() {
 
       {/* Step 2: Time Selection */}
       {step === 2 && (
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="step-enter max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-xs">
             <div className="p-6">
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-6 pb-4 border-b border-gray-100 gap-3">
@@ -450,7 +450,7 @@ export default function AppointmentBooking() {
 
       {/* Step 3: Personal Details */}
       {step === 3 && (
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+        <div className="step-enter max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             {/* Left Side - Appointment Summary */}
             <div className="lg:col-span-1">

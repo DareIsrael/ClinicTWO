@@ -11,6 +11,9 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
+  adjustFontFallback: true,
+  variable: "--font-poppins",
 });
 
 // Metadata
@@ -21,10 +24,17 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className={poppins.variable}>
       <head>
         {/* Favicon */}
         <link rel="icon" href="/TrimLOGO11.svg" />
+        {/* Preconnect to Cloudinary CDN for faster Hero LCP image delivery */}
+        <link
+          rel="preconnect"
+          href="https://res.cloudinary.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         {/* IMPORTANT: Viewport meta tag for proper mobile scaling */}
         <meta
           name="viewport"

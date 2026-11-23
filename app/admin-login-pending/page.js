@@ -18,6 +18,9 @@ function AdminLoginPendingContent() {
             <img 
               src="/TrimLOGO11.svg" 
               alt="Trim Medical Centre Logo" 
+              width={169}
+              height={64}
+              decoding="async"
               className="h-16 w-auto object-contain"
             />
           </div>

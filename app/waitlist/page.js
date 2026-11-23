@@ -513,6 +513,10 @@ export default function WaitlistPage() {
               <img
                 src="/TrimLOGO11.svg"
                 alt="Trim Medical Centre Logo"
+                width={384}
+                height={145}
+                loading="lazy"
+                decoding="async"
                 className="w-full max-w-xs md:max-w-sm h-auto"
               />
             </div>

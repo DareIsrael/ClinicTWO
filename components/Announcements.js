@@ -115,15 +115,7 @@ const Announcements = () => {
     }
   };
 
-  if (loading) {
-    return (
-      <div className="bg-gray-100 rounded-lg p-3 animate-pulse">
-        <div className="h-5 bg-gray-200 rounded w-full"></div>
-      </div>
-    );
-  }
-
-  if (announcements.length === 0) {
+  if (loading || announcements.length === 0) {
     return null;
   }
 
@@ -133,7 +125,7 @@ const Announcements = () => {
     .join("   •   ");
 
   return (
-    <div className="relative overflow-hidden rounded-lg shadow-md">
+    <div className="relative overflow-hidden rounded-lg shadow-md mb-3">
       {/* Colored background bar */}
       <div className={`${getTypeStyles(announcements[0].type)} py-2.5 px-3`}>
         <div className="flex items-center gap-3">

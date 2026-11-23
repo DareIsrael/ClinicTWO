@@ -767,6 +767,8 @@ import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Home() {
   const [currentServiceIndex, setCurrentServiceIndex] = useState(0);
+  const [shouldLoadVideo, setShouldLoadVideo] = useState(false);
+  const [isVideoVisible, setIsVideoVisible] = useState(false);
   const videoRef = useRef(null);
   const { t } = useLanguage();
 
@@ -774,38 +776,83 @@ export default function Home() {
     {
       title: t("service_family_med"),
       description: t("service_family_med_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+      ),
     },
     {
       title: t("service_chronic_care"),
       description: t("service_chronic_care_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      ),
     },
     {
       title: t("service_preventive"),
       description: t("service_preventive_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
     },
     {
       title: t("service_sick_notes"),
       description: t("service_sick_notes_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+      ),
     },
     {
       title: t("service_sti"),
       description: t("service_sti_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      ),
     },
     {
       title: t("service_wsib"),
       description: t("service_wsib_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+        </svg>
+      ),
     },
     {
       title: t("service_drivers"),
       description: t("service_drivers_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+        </svg>
+      ),
     },
     {
       title: t("service_counselling"),
       description: t("service_counselling_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z" />
+        </svg>
+      ),
     },
     {
       title: t("service_treatments"),
       description: t("service_treatments_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 9v3m0 0v3m0-3h3m-3 0H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
     },
   ];
 
@@ -813,18 +860,38 @@ export default function Home() {
     {
       title: t("val_patient_centered"),
       description: t("val_patient_centered_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+      ),
     },
     {
       title: t("val_continuity"),
       description: t("val_continuity_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+        </svg>
+      ),
     },
     {
       title: t("val_evidence"),
       description: t("val_evidence_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
     },
     {
       title: t("val_compassionate"),
       description: t("val_compassionate_desc"),
+      icon: (
+        <svg className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      ),
     },
   ];
 
@@ -832,18 +899,38 @@ export default function Home() {
     {
       title: t("feat_ohip"),
       description: t("feat_ohip_desc"),
+      icon: (
+        <svg className="w-5 h-5 sm:w-7 sm:h-7 text-cyan-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+        </svg>
+      ),
     },
     {
       title: t("feat_comprehensive"),
       description: t("feat_comprehensive_desc"),
+      icon: (
+        <svg className="w-5 h-5 sm:w-7 sm:h-7 text-cyan-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+      ),
     },
     {
       title: t("feat_welcoming"),
       description: t("feat_welcoming_desc"),
+      icon: (
+        <svg className="w-5 h-5 sm:w-7 sm:h-7 text-cyan-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+        </svg>
+      ),
     },
     {
       title: t("feat_sameday"),
       description: t("feat_sameday_desc"),
+      icon: (
+        <svg className="w-5 h-5 sm:w-7 sm:h-7 text-cyan-600 group-hover:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      ),
     },
   ];
 
@@ -861,6 +948,61 @@ export default function Home() {
       value: "MRCGP - Member of Royal College of General Practitioners",
     },
   ];
+
+  // Defer background video download until after initial LCP hero image paint
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const conn =
+      navigator.connection ||
+      navigator.mozConnection ||
+      navigator.webkitConnection;
+    if (conn?.saveData) return;
+
+    let timerId;
+    const enableVideo = () => {
+      timerId = setTimeout(() => {
+        setShouldLoadVideo(true);
+      }, 1500);
+    };
+
+    if (document.readyState === "complete") {
+      enableVideo();
+    } else {
+      window.addEventListener("load", enableVideo, { once: true });
+    }
+
+    return () => {
+      window.removeEventListener("load", enableVideo);
+      if (timerId) clearTimeout(timerId);
+    };
+  }, []);
+
+  // Scroll-triggered reveal observer (Zero CLS, disconnects after reveal)
+  useEffect(() => {
+    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
+      document
+        .querySelectorAll(".reveal-on-scroll")
+        .forEach((el) => el.classList.add("reveal-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("reveal-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -30px 0px" },
+    );
+
+    const elements = document.querySelectorAll(".reveal-on-scroll");
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
+  }, []);
 
   // Auto-rotate services
   useEffect(() => {
@@ -885,52 +1027,63 @@ export default function Home() {
       {/* Announcements */}
       <div className="relative z-20 max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 pt-3 sm:pt-6">
         <Announcements />
-        <div className="mt-3">
-          <TeaserBanner />
-        </div>
+        <TeaserBanner />
       </div>
 
-      {/* Hero Section with Background Video */}
-      <section className="relative py-10 sm:py-14 lg:py-20 overflow-hidden">
-        {/* Background Video */}
-        <div className="absolute inset-0 w-full h-full">
-          <video
-            ref={videoRef}
-            className="absolute top-0 left-0 w-full h-full object-cover object-[center_30%]"
-            autoPlay
-            loop
-            muted
-            playsInline
-            poster="https://res.cloudinary.com/dveill0ji/image/upload/v1777532146/Trim3_sc7fb7.jpg"
-            preload="auto"
-          >
-            <source
-              src="/TrimV.mp4"
-              type="video/mp4"
-            />
-            <source
-              src="/TrimV.mp4"
-              type="video/webm"
-            />
-          </video>
+      {/* Hero Section with Brand Cyan Loading State & Background Video */}
+      <section className="relative min-h-[260px] sm:min-h-[320px] lg:min-h-[400px] flex items-center py-10 sm:py-14 lg:py-20 overflow-hidden bg-cyan-600">
+        {/* Background Video & Prioritized Responsive LCP Image */}
+        <div
+          className={`absolute inset-0 w-full h-full transition-opacity duration-700 ${
+            isVideoVisible ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="https://res.cloudinary.com/dveill0ji/image/upload/f_auto,q_auto,w_1280/v1777532146/Trim3_sc7fb7.jpg"
+            srcSet="https://res.cloudinary.com/dveill0ji/image/upload/f_auto,q_auto,w_640/v1777532146/Trim3_sc7fb7.jpg 640w, https://res.cloudinary.com/dveill0ji/image/upload/f_auto,q_auto,w_960/v1777532146/Trim3_sc7fb7.jpg 960w, https://res.cloudinary.com/dveill0ji/image/upload/f_auto,q_auto,w_1280/v1777532146/Trim3_sc7fb7.jpg 1280w, https://res.cloudinary.com/dveill0ji/image/upload/f_auto,q_auto,w_1920/v1777532146/Trim3_sc7fb7.jpg 1920w"
+            sizes="100vw"
+            width={1600}
+            height={900}
+            alt="Trim Medical Centre"
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 w-full h-full object-cover object-[center_30%]"
+          />
 
-          <div
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat -z-10"
-            style={{
-              backgroundImage:
-                "url('https://res.cloudinary.com/dveill0ji/image/upload/v1777532146/Trim3_sc7fb7.jpg')",
-            }}
-          ></div>
+          {shouldLoadVideo && (
+            <video
+              ref={videoRef}
+              className="absolute top-0 left-0 w-full h-full object-cover object-[center_30%]"
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              onLoadedData={() => setIsVideoVisible(true)}
+              onPlaying={() => setIsVideoVisible(true)}
+            >
+              <source
+                src="/TrimV.mp4"
+                type="video/mp4"
+              />
+            </video>
+          )}
         </div>
 
-        {/* Dark Overlay */}
-        <div className="absolute inset-0 bg-black/60"></div>
+        {/* Contrast Overlay - Only visible once background video is playing; before that, pure brand cyan is shown */}
+        <div
+          className={`absolute inset-0 bg-black/55 transition-opacity duration-700 pointer-events-none ${
+            isVideoVisible ? "opacity-100" : "opacity-0"
+          }`}
+        ></div>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 text-center text-white">
+        <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 text-center text-white">
           {/* Badge */}
-          <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-white text-xs sm:text-sm font-medium mb-4 sm:mb-6">
+          <div className="hero-badge inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-medium mb-4 sm:mb-6 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-emerald-300 mr-2 animate-pulse"></span>
             <svg
-              className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2"
+              className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5"
               fill="none"
               stroke="currentColor"
               viewBox="0 0 24 24"
@@ -946,46 +1099,42 @@ export default function Home() {
           </div>
 
           {/* Title */}
-          <h1 className="text-xl sm:text-3xl lg:text-4xl xl:text-4xl font-bold leading-tight tracking-tight mb-3 sm:mb-6">
+          <h1 className="hero-heading text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight tracking-tight mb-3 sm:mb-6">
             {t("hero_title")}
             <br />
-            <span className="text-white/90 text-base sm:text-xl lg:text-2xl block mt-1">
+            <span className="hero-sub text-white/95 text-base sm:text-xl lg:text-2xl font-medium block mt-2">
               {t("hero_subtitle")}
             </span>
           </h1>
 
           {/* BUTTON ROWS */}
-          <div className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4 mb-4 sm:mb-6">
-  {/* ROSTERED */}
-  <Link
-    href="/waitlist"
-    className="inline-flex w-auto sm:w-auto items-center justify-center gap-2 px-5 sm:px-6 py-3 rounded-xl bg-white text-gray-700 font-semibold text-sm sm:text-sm md:text-base tracking-wide whitespace-nowrap border border-cyan-400 hover:bg-cyan-50 hover:border-cyan-500 transition-all duration-200 shadow-sm hover:shadow-md"
-  >
-    JOIN FAMILY PRACTICE WAITLIST
-    <svg
-      className="w-4 h-4 flex-shrink-0"
-      fill="none"
-      stroke="currentColor"
-      viewBox="0 0 24 24"
-    >
-      <path
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={2}
-        d="M9 5l7 7-7 7"
-      />
-    </svg>
-  </Link>
-</div>
+          <div className="hero-cta flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4 mb-3 sm:mb-4">
+            <Link
+              href="/waitlist"
+              className="group inline-flex w-auto items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-xl bg-white text-cyan-900 font-bold text-sm sm:text-base tracking-wide whitespace-nowrap border border-white hover:bg-cyan-50 transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5"
+            >
+              JOIN FAMILY PRACTICE WAITLIST
+              <svg
+                className="w-4 h-4 flex-shrink-0 group-hover:translate-x-1 transition-transform duration-200"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </Link>
 
-          {/* BOOK WALK-IN CARE */}
-          <div className="flex justify-center">
             <Link
               href="/book-appointment"
-              className="inline-flex w-56 sm:w-auto items-center justify-center px-6 sm:px-10 py-2 sm:py-3 rounded-xl bg-transparent border border-cyan-400 text-white font-semibold text-sm sm:text-base hover:bg-cyan-500/10 transition-all duration-200"
+              className="group inline-flex w-56 sm:w-auto items-center justify-center px-6 sm:px-8 py-3 rounded-xl bg-white/10 backdrop-blur-xs border border-white/70 text-white font-semibold text-sm sm:text-base hover:bg-white/20 hover:border-white transition-all duration-200 hover:-translate-y-0.5"
             >
               <svg
-                className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2"
+                className="w-4 h-4 mr-2 group-hover:scale-110 transition-transform duration-200"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -1000,7 +1149,62 @@ export default function Home() {
               Book Walk-In Care
             </Link>
           </div>
+        </div>
+      </section>
 
+      {/* Genuine Clinic Key Highlights Bar */}
+      <section className="bg-cyan-50/70 border-b border-cyan-100 py-5 sm:py-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-cyan-100/80 shadow-xs flex items-center gap-3 clinical-card">
+              <div className="w-10 h-10 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm font-bold text-gray-800 truncate">OHIP Covered</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 truncate">Insured Primary Care</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-cyan-100/80 shadow-xs flex items-center gap-3 clinical-card">
+              <div className="w-10 h-10 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm font-bold text-gray-800 truncate">Mon – Fri: 9–5</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 truncate">Weekday Clinic Hours</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-cyan-100/80 shadow-xs flex items-center gap-3 clinical-card">
+              <div className="w-10 h-10 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm font-bold text-gray-800 truncate">English & Arabic</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 truncate">Bilingual Care</p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-xl p-3.5 sm:p-4 border border-cyan-100/80 shadow-xs flex items-center gap-3 clinical-card">
+              <div className="w-10 h-10 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center flex-shrink-0">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+              </div>
+              <div className="min-w-0">
+                <p className="text-xs sm:text-sm font-bold text-gray-800 truncate">Orleans, ON</p>
+                <p className="text-[11px] sm:text-xs text-gray-500 truncate">1282 Trim Rd, Unit B</p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1009,11 +1213,14 @@ export default function Home() {
       {/* Practice Features Section */}
       <section className="bg-white py-12 sm:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="text-center mb-4 sm:mb-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-700 mb-3 sm:mb-4">
+          <div className="reveal-on-scroll text-center mb-6 sm:mb-10">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-100 uppercase tracking-wider mb-2.5">
+              Why Choose Us
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
               {t("features_title")}
             </h2>
-            <div className="w-10 h-0.5 bg-gray-300 rounded-full mx-auto mb-4 sm:mb-6"></div>
+            <div className="w-12 h-0.5 bg-cyan-500 rounded-full mx-auto mb-4"></div>
             <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto">
               {t("features_subtitle")}
             </p>
@@ -1023,27 +1230,15 @@ export default function Home() {
             {practiceFeatures.map((feature, index) => (
               <div
                 key={index}
-                className="bg-gray-50 rounded-xl p-5 sm:p-6 text-center transition-all duration-300 border border-gray-100 hover:shadow-md"
+                className="reveal-on-scroll group bg-gray-50/80 hover:bg-white rounded-2xl p-6 text-center border border-gray-100 clinical-card"
               >
-                <div className="w-10 h-10 sm:w-14 sm:h-14 bg-gray-100 rounded-xl flex items-center justify-center mx-auto mb-3 sm:mb-4">
-                  <svg
-                    className="w-5 h-5 sm:w-7 sm:h-7 text-cyan-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"
-                    />
-                  </svg>
+                <div className="w-12 h-12 sm:w-14 sm:h-14 bg-cyan-50 group-hover:bg-cyan-600 rounded-xl flex items-center justify-center mx-auto mb-4 transition-all duration-300 group-hover:scale-105 shadow-2xs">
+                  {feature.icon}
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-gray-700 mb-2">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-2 group-hover:text-cyan-700 transition-colors">
                   {feature.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   {feature.description}
                 </p>
               </div>
@@ -1053,19 +1248,41 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="bg-gray-50 py-10 sm:py-10">
+      <section className="bg-gray-50 py-12 sm:py-16 border-y border-gray-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-12 text-center">
-          <h2 className="text-2xl sm:text-3xl font-bold text-gray-700 mb-3 sm:mb-4">
-            {t("services_title")}
-          </h2>
-          <div className="w-10 h-0.5 bg-gray-300 rounded-full mx-auto mb-4 sm:mb-6"></div>
-          <p className="text-sm sm:text-base text-gray-600 mb-4 sm:mb-6 max-w-2xl mx-auto">
-            {t("services_subtitle")}
-          </p>
+          <div className="reveal-on-scroll">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 text-cyan-800 uppercase tracking-wider mb-2.5">
+              Clinical Care
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
+              {t("services_title")}
+            </h2>
+            <div className="w-12 h-0.5 bg-cyan-500 rounded-full mx-auto mb-4"></div>
+            <p className="text-sm sm:text-base text-gray-600 mb-6 max-w-2xl mx-auto">
+              {t("services_subtitle")}
+            </p>
+          </div>
+
+          {/* Interactive Service Quick-Select Pills */}
+          <div className="reveal-on-scroll flex flex-wrap justify-center gap-2 mb-6">
+            {services.map((service, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentServiceIndex(index)}
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 ${
+                  index === currentServiceIndex
+                    ? "bg-cyan-600 text-white shadow-xs"
+                    : "bg-white text-gray-600 border border-gray-200 hover:border-cyan-300 hover:text-cyan-700"
+                }`}
+              >
+                {service.title}
+              </button>
+            ))}
+          </div>
 
           {/* Sliding Carousel */}
-          <div className="relative">
-            <div className="overflow-hidden">
+          <div className="reveal-on-scroll relative">
+            <div className="overflow-hidden rounded-2xl">
               <div
                 className="transition-transform duration-500 ease-in-out flex"
                 style={{
@@ -1077,26 +1294,14 @@ export default function Home() {
                     key={index}
                     className="w-full flex-shrink-0 px-2 sm:px-4"
                   >
-                    <div className="bg-white rounded-2xl p-6 sm:p-10 text-center shadow-sm border border-gray-100">
-                      <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-5">
-                        <svg
-                          className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={1.5}
-                            d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2v16z"
-                          />
-                        </svg>
+                    <div className="bg-white rounded-2xl p-6 sm:p-10 text-center shadow-xs border border-cyan-100/80">
+                      <div className="w-14 h-14 sm:w-16 sm:h-16 bg-cyan-50 border border-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-4 sm:mb-5">
+                        {service.icon}
                       </div>
-                      <h3 className="text-lg sm:text-xl font-semibold text-gray-700 mb-2 sm:mb-3">
+                      <h3 className="text-lg sm:text-xl font-bold text-gray-800 mb-2 sm:mb-3">
                         {service.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-gray-600">
+                      <p className="text-xs sm:text-sm text-gray-600 max-w-md mx-auto leading-relaxed">
                         {service.description}
                       </p>
                     </div>
@@ -1108,6 +1313,7 @@ export default function Home() {
             {/* Navigation Buttons */}
             <button
               onClick={prevService}
+              aria-label="Previous service"
               className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 lg:-translate-x-6 w-8 h-8 sm:w-10 sm:h-10 bg-white border border-gray-200 rounded-full shadow-md hover:bg-gray-50 transition-all flex items-center justify-center"
             >
               <svg
@@ -1126,6 +1332,7 @@ export default function Home() {
             </button>
             <button
               onClick={nextService}
+              aria-label="Next service"
               className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 lg:translate-x-6 w-8 h-8 sm:w-10 sm:h-10 bg-white border border-gray-200 rounded-full shadow-md hover:bg-gray-50 transition-all flex items-center justify-center"
             >
               <svg
@@ -1145,10 +1352,11 @@ export default function Home() {
 
             {/* Dots Indicator */}
             <div className="flex justify-center space-x-1 sm:space-x-2 mt-6 sm:mt-8">
-              {services.map((_, index) => (
+              {services.map((service, index) => (
                 <button
                   key={index}
                   onClick={() => setCurrentServiceIndex(index)}
+                  aria-label={`View ${service.title}`}
                   className={`transition-all duration-200 rounded-full ${index === currentServiceIndex ? "w-6 sm:w-8 h-1 bg-gray-700" : "w-1 h-1 sm:w-1.5 sm:h-1.5 bg-gray-300 hover:bg-gray-400"}`}
                 />
               ))}
@@ -1160,37 +1368,31 @@ export default function Home() {
       {/* Practice Philosophy Section */}
       <section className="bg-white py-12 sm:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-12">
-          <div className="text-center mb-4 sm:mb-6">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-700 mb-3 sm:mb-4">
+          <div className="reveal-on-scroll text-center mb-6 sm:mb-10">
+            <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-50 text-cyan-800 border border-cyan-100 uppercase tracking-wider mb-2.5">
+              Our Standards
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-800 mb-3">
               {t("philosophy_title")}
             </h2>
-            <div className="w-10 h-0.5 bg-gray-300 rounded-full mx-auto mb-4 sm:mb-6"></div>
+            <div className="w-12 h-0.5 bg-cyan-500 rounded-full mx-auto mb-4"></div>
             <p className="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto">
               {t("philosophy_subtitle")}
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
             {values.map((value, index) => (
-              <div key={index} className="text-center">
-                <div className="w-12 h-12 sm:w-16 sm:h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3 sm:mb-4">
-                  <svg
-                    className="w-6 h-6 sm:w-8 sm:h-8 text-cyan-600"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeWidth={1.5}
-                      d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                    />
-                  </svg>
+              <div
+                key={index}
+                className="reveal-on-scroll group bg-white rounded-2xl p-6 text-center border border-gray-100 clinical-card"
+              >
+                <div className="w-14 h-14 bg-cyan-50 border border-cyan-100 rounded-2xl flex items-center justify-center mx-auto mb-4 group-hover:scale-105 transition-transform duration-300">
+                  {value.icon}
                 </div>
-                <h3 className="text-base sm:text-lg font-semibold text-gray-700 mb-2">
+                <h3 className="text-base sm:text-lg font-bold text-gray-800 mb-2 group-hover:text-cyan-700 transition-colors">
                   {value.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-gray-600">
+                <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                   {value.description}
                 </p>
               </div>
@@ -1367,7 +1569,7 @@ export default function Home() {
           </div>
 
           <div className="w-full">
-            <div className="rounded-none overflow-hidden">
+            <div className="rounded-none overflow-hidden h-[400px] bg-gray-100">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.9693144595276!2d-75.48229282372449!3d45.490562671074414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce13bffd30622b%3A0x25df1a6495298a33!2s1282%20Trim%20Rd%2C%20Orl%C3%A9ans%2C%20ON%20K4A%203P7!5e0!3m2!1sen!2sca!4v1776962002053!5m2!1sen!2sca"
                 width="100%"
@@ -1377,7 +1579,7 @@ export default function Home() {
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
                 title="Trim Medical Centre Location"
-                className="w-full"
+                className="w-full h-[400px] block"
               ></iframe>
             </div>
             <div className="text-center py-4 sm:py-6 bg-gray-50">

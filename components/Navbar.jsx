@@ -44,32 +44,6 @@ export default function Navbar() {
     return pathname === path ? 'text-cyan-600 font-semibold' : 'text-gray-700 hover:text-cyan-600';
   };
 
-  // Don't show navbar while checking auth status
-  if (loading) {
-    return (
-      <nav className="bg-white shadow-md border-b border-gray-100 sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center justify-start">
-              <Link href="/" className="flex-shrink-0">
-                <Image
-                  src="/TrimLOGO11.svg"
-                  alt="Trim Medical Centre Logo"
-                  width={110}
-                  height={44}
-                  className="object-contain"
-                />
-              </Link>
-            </div>
-            <div className="flex items-center space-x-4">
-              <div className="animate-pulse bg-gray-200 h-8 w-8 rounded-full"></div>
-            </div>
-          </div>
-        </div>
-      </nav>
-    );
-  }
-
   return (
     <nav className="bg-white shadow-sm border-b border-gray-100 sticky top-0 z-50">
       {/* Top Bar - cyan background with contact info */}
@@ -125,14 +99,14 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 sm:px-8 lg:px-10">
         {/* Mobile Header */}
         <div className="md:hidden py-3">
-          <div className="flex justify-between items-center">
-            <Link href="/" className="flex-shrink-0" onClick={closeMobileMenu}>
+          <div className="flex justify-between items-center h-10">
+            <Link href="/" className="flex-shrink-0 block w-[100px] h-[40px]" onClick={closeMobileMenu}>
               <Image
                 src="/TrimLOGO11.svg"
                 alt="Trim Medical Centre Logo"
                 width={100}
                 height={40}
-                className="object-contain"
+                className="w-[100px] h-[40px] object-contain"
                 priority
               />
             </Link>
@@ -157,13 +131,13 @@ export default function Navbar() {
         <div className="hidden md:flex justify-between items-center h-16">
           {/* Desktop Logo */}
           <div className="flex items-center">
-            <Link href="/" className="flex-shrink-0" onClick={closeMobileMenu}>
+            <Link href="/" className="flex-shrink-0 block w-[120px] h-[48px]" onClick={closeMobileMenu}>
               <Image
                 src="/TrimLOGO11.svg"
                 alt="Trim Medical Centre Logo"
                 width={120}
                 height={48}
-                className="object-contain cursor-pointer hover:opacity-90 transition-opacity"
+                className="w-[120px] h-[48px] object-contain cursor-pointer hover:opacity-90 transition-opacity"
                 priority
               />
             </Link>
@@ -225,7 +199,7 @@ export default function Navbar() {
                       </svg>
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-gray-700">{t('nav_rostered')}</div>
+                      {/* <div className="text-sm font-medium text-gray-700">{t('nav_rostered')}</div> */}
                       <div className="text-xs text-gray-500 mt-0.5">{t('nav_rostered_sub')}</div>
                     </div>
                   </Link>
@@ -342,13 +316,13 @@ export default function Navbar() {
               <div className="pt-3 pb-2">
                 <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider px-3 mb-2">{t('nav_book_online')}</p>
                 
-                <Link
+                {/* <Link
                   href=""
                   className="flex items-center space-x-3 px-3 py-3 rounded-lg mx-1 text-base font-medium bg-cyan-50 text-cyan-600 hover:bg-cyan-100 transition-all duration-200 mb-2"
                   onClick={closeMobileMenu}
                 >
                   <span>{t('nav_rostered')}</span>
-                </Link>
+                </Link> */}
                 
                 <Link
                   href="/book-appointment"

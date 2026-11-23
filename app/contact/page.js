@@ -153,16 +153,16 @@ export default function ContactPage() {
       {/* Hero Section - Minimal */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
-          <div className="inline-flex items-center gap-2 bg-cyan-30-100 px-4 py-2 rounded-full mb-4">
-            <div className="w-2 h-2 bg-cyan-30-600 rounded-full"></div>
-            <span className="text-xs font-medium text-gray-600 uppercase tracking-wider">
+          <div className="hero-badge inline-flex items-center gap-2 bg-cyan-50 border border-cyan-100 px-4 py-1.5 rounded-full mb-4">
+            <div className="w-2 h-2 bg-cyan-600 rounded-full"></div>
+            <span className="text-xs font-semibold text-cyan-800 uppercase tracking-wider">
               {t("contact_badge")}
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-gray-700 mb-3 tracking-tight">
+          <h1 className="hero-heading text-3xl sm:text-4xl lg:text-5xl font-light text-gray-800 mb-3 tracking-tight">
             {t("contact_title")}
           </h1>
-          <p className="text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="hero-sub text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
             {t("contact_subtitle")}
           </p>
         </div>
@@ -175,10 +175,10 @@ export default function ContactPage() {
             {contactInfo.map((info, index) => (
               <div
                 key={index}
-                className="bg-cyan-30 p-6 rounded-xl text-center border border-gray-100 hover:shadow-md transition-shadow"
+                className="group bg-cyan-30 p-6 rounded-2xl text-center border border-gray-100 clinical-card"
               >
-                <div className="w-12 h-12 bg-cyan-30-200 rounded-xl flex items-center justify-center mx-auto mb-4">
-                  <div className="text-cyan-600">{info.icon}</div>
+                <div className="w-12 h-12 bg-cyan-30-200 group-hover:bg-cyan-600 rounded-xl flex items-center justify-center mx-auto mb-4 transition-colors duration-300">
+                  <div className="text-cyan-600 group-hover:text-white transition-colors duration-300">{info.icon}</div>
                 </div>
                 <h3 className="text-base font-semibold text-gray-700 mb-2">
                   {info.title}
@@ -376,7 +376,7 @@ export default function ContactPage() {
                 <h3 className="text-base font-medium text-gray-700 mb-3">
                   Our Location
                 </h3>
-                <div className="rounded-lg overflow-hidden">
+                <div className="rounded-lg overflow-hidden h-[280px] bg-gray-100">
                   <iframe
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.9693144595276!2d-75.48229282372449!3d45.490562671074414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce13bffd30622b%3A0x25df1a6495298a33!2s1282%20Trim%20Rd%2C%20Orl%C3%A9ans%2C%20ON%20K4A%203P7!5e0!3m2!1sen!2sca!4v1776962002053!5m2!1sen!2sca"
                     width="100%"
@@ -386,7 +386,7 @@ export default function ContactPage() {
                     loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     title="Trim Medical Centre Location"
-                    className="w-full"
+                    className="w-full h-[280px] block"
                   ></iframe>
                 </div>
                 <div className="mt-3 text-center">

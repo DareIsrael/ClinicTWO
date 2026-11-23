@@ -86,16 +86,16 @@ export default function BookAppointment() {
       {/* Hero Section - Clean */}
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 text-center">
-          <div className="inline-flex items-center gap-2 bg-gray-100 px-4 py-2 rounded-full mb-4">
-            <div className="w-2 h-2 bg-gray-600 rounded-full"></div>
-            <span className="text-xs font-medium text-gray-600 uppercase tracking-wider">
+          <div className="hero-badge inline-flex items-center gap-2 bg-cyan-50 border border-cyan-100 px-4 py-1.5 rounded-full mb-4">
+            <div className="w-2 h-2 bg-cyan-600 rounded-full"></div>
+            <span className="text-xs font-semibold text-cyan-800 uppercase tracking-wider">
               Online Booking
             </span>
           </div>
-          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-light text-gray-700 mb-3 tracking-tight">
+          <h1 className="hero-heading text-3xl sm:text-4xl lg:text-5xl font-light text-gray-800 mb-3 tracking-tight">
             Book an Appointment
           </h1>
-          <p className="text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
+          <p className="hero-sub text-gray-500 text-sm sm:text-base max-w-2xl mx-auto">
             Select the option that best fits your needs.
           </p>
         </div>
@@ -160,7 +160,7 @@ export default function BookAppointment() {
             {options.map((option) => (
               <div
                 key={option.id}
-                className="group bg-white border border-gray-100 rounded-xl p-6 transition-all duration-300 hover:shadow-md hover:border-gray-200"
+                className="group bg-white border border-gray-100 rounded-2xl p-6 clinical-card flex flex-col justify-between"
               >
                 {/* Icon */}
                 <div className="w-14 h-14 bg-gray-100 rounded-xl flex items-center justify-center mb-5 group-hover:bg-cyan-600 group-hover:scale-105 transition-all duration-300">

@@ -30,7 +30,7 @@
 body {
   background: var(--bg-main);
   color: var(--text-main);
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-poppins), system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -126,19 +126,101 @@ html {
 }
 
 /* Animation classes */
+.hero-badge {
+  opacity: 0;
+  animation: heroFadeUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
 .hero-heading {
   opacity: 0;
-  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards;
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.12s forwards;
 }
 
 .hero-sub {
   opacity: 0;
-  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.22s forwards;
 }
 
 .hero-cta {
   opacity: 0;
-  animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards;
+  animation: heroFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.32s forwards;
+}
+
+/* Scroll-triggered reveal animations (Zero CLS: layout box stays fixed) */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-on-scroll.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.reveal-delay-100 {
+  transition-delay: 80ms;
+}
+
+.reveal-delay-200 {
+  transition-delay: 160ms;
+}
+
+.reveal-delay-300 {
+  transition-delay: 240ms;
+}
+
+/* Step transition animation */
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.step-enter {
+  animation: stepFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Interactive clinical card elevation */
+.clinical-card {
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease;
+}
+
+.clinical-card:hover {
+  transform: translate3d(0, -4px, 0);
+  box-shadow: 0 12px 28px -6px rgba(8, 145, 178, 0.12),
+              0 4px 12px -4px rgba(15, 23, 42, 0.06);
+  border-color: rgba(8, 145, 178, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-badge,
+  .hero-heading,
+  .hero-sub,
+  .hero-cta,
+  .step-enter {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal-on-scroll {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .clinical-card:hover {
+    transform: none !important;
+  }
 }
 
 .btn-breathe {
@@ -233,7 +315,7 @@ html {
   border-radius: 0.75rem;
   transition: all 0.2s ease;
   display: inline-flex;
-  items-align: center;
+  align-items: center;
   justify-content: center;
   gap: 0.5rem;
 }
