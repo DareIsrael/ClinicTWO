@@ -1081,7 +1081,7 @@ export default function Home() {
         <div className="relative z-10 w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-12 text-center text-white">
           {/* Badge */}
           <div className="hero-badge inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-white text-xs sm:text-sm font-medium mb-4 sm:mb-6 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-300 mr-2 animate-pulse"></span>
+            {/* <span className="w-2 h-2 rounded-full bg-emerald-300 mr-2 animate-pulse"></span> */}
             <svg
               className="w-3.5 h-3.5 sm:w-4 sm:h-4 mr-1.5"
               fill="none"
