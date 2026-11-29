@@ -4,32 +4,40 @@
 import { useState, useEffect, useRef } from "react";
 import { dashboardService } from "@/services/dashboardService";
 
-const Announcements = () => {
-  const [announcements, setAnnouncements] = useState([]);
-  const [loading, setLoading] = useState(true);
+const Announcements = ({ initialAnnouncements }) => {
+  const hasInitial = Array.isArray(initialAnnouncements);
+  const [announcements, setAnnouncements] = useState(
+    hasInitial ? initialAnnouncements : []
+  );
+  const [loading, setLoading] = useState(!hasInitial);
   const scrollRef = useRef(null);
 
   useEffect(() => {
-    fetchAnnouncements();
-  }, []);
-
-  const fetchAnnouncements = async () => {
-    try {
-      setLoading(true);
-      const response = await dashboardService.getAnnouncements(false);
-      if (response.success) {
-        // Filter only active announcements
-        const activeAnnouncements = (response.announcements || []).filter(
-          (announcement) => announcement.isActive === true
-        );
-        setAnnouncements(activeAnnouncements);
+    if (hasInitial) return;
+    let isMounted = true;
+    const loadAnnouncements = async () => {
+      try {
+        setLoading(true);
+        const response = await dashboardService.getAnnouncements(false);
+        if (isMounted && response.success) {
+          const activeAnnouncements = (response.announcements || []).filter(
+            (announcement) => announcement.isActive === true
+          );
+          setAnnouncements(activeAnnouncements);
+        }
+      } catch (error) {
+        console.error("Error fetching announcements:", error);
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
       }
-    } catch (error) {
-      console.error("Error fetching announcements:", error);
-    } finally {
-      setLoading(false);
-    }
-  };
+    };
+    loadAnnouncements();
+    return () => {
+      isMounted = false;
+    };
+  }, [hasInitial]);
 
   const getTypeStyles = (type) => {
     switch (type) {

@@ -411,12 +411,14 @@ export default function ContactPage() {
                     1282 Trim Road, Unit B
                   </span>
                 </div>
-                <div className="relative rounded-xl overflow-hidden h-56 sm:h-64 w-full bg-[#12304A]-100">
+                <div className="relative rounded-xl overflow-hidden h-56 sm:h-64 w-full bg-slate-100">
                   <Image
                     src="/images/clinic-entrance.jpg"
                     alt="Trim Medical Centre Entrance at 1282 Trim Road, Unit B"
                     width={800}
                     height={550}
+                    quality={75}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
                     className="w-full h-full object-cover"
                   />
                 </div>

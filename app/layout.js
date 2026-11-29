@@ -20,10 +20,11 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 
 const robotoCondensed = Roboto_Condensed({
   subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600", "700"],
+  style: ["normal"],
   variable: "--font-roboto-condensed",
   display: "swap",
+  adjustFontFallback: true,
 });
 
 // Metadata
@@ -38,17 +39,10 @@ export default function RootLayout({ children }) {
       <head>
         {/* Favicon */}
         <link rel="icon" href="/TrimLOGO11.svg" />
-        {/* Preconnect to Cloudinary CDN for faster Hero LCP image delivery */}
-        <link
-          rel="preconnect"
-          href="https://res.cloudinary.com"
-          crossOrigin="anonymous"
-        />
-        <link rel="dns-prefetch" href="https://res.cloudinary.com" />
         {/* IMPORTANT: Viewport meta tag for proper mobile scaling */}
         <meta
           name="viewport"
-          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover"
+          content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover"
         />
         {/* Prevent layout shifts on mobile */}
         <meta name="format-detection" content="telephone=no" />

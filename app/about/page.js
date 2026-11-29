@@ -1,36 +1,8 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect } from "react";
 import DoctorAvatar from "@/components/DoctorAvatar";
 
 export default function AboutPage() {
-  useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      document
-        .querySelectorAll(".reveal-on-scroll")
-        .forEach((el) => el.classList.add("reveal-visible"));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -20px 0px" },
-    );
-
-    const elements = document.querySelectorAll(".reveal-on-scroll");
-    elements.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
 
   const coreValues = [
     "Compassion",
@@ -255,14 +227,16 @@ export default function AboutPage() {
             </div>
 
             <div className="lg:col-span-5">
-              <div className="relative rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 aspect-[16/10] bg-[#12304A]-100">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 aspect-[16/10] bg-slate-100">
+                <Image
                   src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1000&q=80"
                   alt="Compassionate family healthcare across generations"
                   width={1000}
                   height={625}
-                  decoding="async"
+                  priority
+                  fetchPriority="high"
+                  quality={80}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -306,12 +280,14 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="reveal-on-scroll lg:col-span-6">
-              <div className="rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 aspect-[4/3] bg-[#12304A]-100">
+              <div className="rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 aspect-[4/3] bg-slate-100">
                 <Image
                   src="/Trim_Rec.jpeg"
                   alt="Trim Medical Centre Reception"
                   width={900}
                   height={675}
+                  quality={75}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -648,12 +624,14 @@ export default function AboutPage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 max-w-5xl mx-auto">
             <div className="reveal-on-scroll bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-2xs clinical-card">
-              <div className="relative h-72 sm:h-80 w-full bg-[#12304A]-100">
+              <div className="relative h-72 sm:h-80 w-full bg-slate-100">
                 <Image
                   src="/Trim_Rec.jpeg"
                   alt="Trim Medical Centre Reception"
                   width={900}
                   height={675}
+                  quality={75}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -669,12 +647,14 @@ export default function AboutPage() {
             </div>
 
             <div className="reveal-on-scroll bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-2xs clinical-card">
-              <div className="relative h-72 sm:h-80 w-full bg-[#12304A]-100">
+              <div className="relative h-72 sm:h-80 w-full bg-slate-100">
                 <Image
                   src="/images/clinic-entrance.jpg"
                   alt="Trim Medical Centre Clinic Entrance"
                   width={900}
                   height={675}
+                  quality={75}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className="w-full h-full object-cover"
                 />
               </div>

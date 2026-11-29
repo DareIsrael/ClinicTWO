@@ -1,39 +1,67 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect } from "react";
 import Announcements from "@/components/Announcements";
 import TeaserBanner from "@/components/TeaserBanner";
+import dbConnect from "@/utils/db";
+import Announcement from "@/models/Announcement";
+import Teaser from "@/models/Teaser";
 
+export const revalidate = 30;
 
+async function getInitialHomepageBanners() {
+  try {
+    const queryPromise = (async () => {
+      await dbConnect();
+      const [announcements, teasers] = await Promise.all([
+        Announcement.find({
+          isActive: true,
+          $or: [
+            { endDate: { $exists: false } },
+            { endDate: null },
+            { endDate: { $gt: new Date() } },
+          ],
+        })
+          .sort({ priority: -1, createdAt: -1 })
+          .select("title content type priority isActive")
+          .lean(),
+        Teaser.find({ isPublished: true })
+          .sort({ createdAt: -1 })
+          .limit(1)
+          .select("headline message buttonText buttonLink isPublished")
+          .lean(),
+      ]);
 
-export default function Home() {
-  useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) {
-      document
-        .querySelectorAll(".reveal-on-scroll")
-        .forEach((el) => el.classList.add("reveal-visible"));
-      return;
-    }
+      return {
+        initialAnnouncements: JSON.parse(JSON.stringify(announcements || [])),
+        initialTeaser: teasers?.[0]
+          ? JSON.parse(JSON.stringify(teasers[0]))
+          : null,
+      };
+    })();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("reveal-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: "0px 0px -24px 0px" },
+    const timeoutPromise = new Promise((resolve) =>
+      setTimeout(
+        () =>
+          resolve({
+            initialAnnouncements: undefined,
+            initialTeaser: undefined,
+          }),
+        2000,
+      ),
     );
 
-    const elements = document.querySelectorAll(".reveal-on-scroll");
-    elements.forEach((el) => observer.observe(el));
+    return await Promise.race([queryPromise, timeoutPromise]);
+  } catch {
+    return {
+      initialAnnouncements: undefined,
+      initialTeaser: undefined,
+    };
+  }
+}
 
-    return () => observer.disconnect();
-  }, []);
+export default async function Home() {
+  const { initialAnnouncements, initialTeaser } =
+    await getInitialHomepageBanners();
 
   const pathways = [
     {
@@ -230,8 +258,8 @@ export default function Home() {
       <section className="bg-cyan-50 border-b border-slate-200/80 pt-3 pb-12 sm:pt-4 sm:pb-16 lg:pb-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           {/* Live Admin Announcements & Teaser Banner */}
-          <Announcements />
-          <TeaserBanner />
+          <Announcements initialAnnouncements={initialAnnouncements} />
+          <TeaserBanner initialTeaser={initialTeaser} />
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             {/* Left Column: Text & CTAs */}
@@ -284,16 +312,16 @@ export default function Home() {
 
             {/* Right Column: Family Imagery */}
             <div className="lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 bg-[#12304A]-100 aspect-[4/3]">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+              <div className="relative rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 bg-slate-100 aspect-[4/3]">
+                <Image
                   src="/Trim_Pic4.jpg"
                   alt="Warm multigenerational family smiling together"
-                  width={1200}
-                  height={900}
+                  fill
+                  priority
                   fetchPriority="high"
-                  decoding="async"
-                  className="w-full h-full object-cover"
+                  quality={80}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
                 <div className="absolute bottom-4 left-4 right-4 sm:bottom-5 sm:left-5 sm:right-5 bg-white/95 backdrop-blur-xs rounded-xl p-3.5 sm:p-4 shadow-sm border border-slate-200/80 flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
@@ -408,16 +436,18 @@ export default function Home() {
       </section>
 
       {/* Welcome / Brief Introduction to Trim Medical Centre */}
-      <section className="py-14 sm:py-20 bg-[#12304A]-50 border-y border-slate-200/80">
+      <section className="py-14 sm:py-20 bg-slate-50 border-y border-slate-200/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="reveal-on-scroll lg:col-span-6">
-              <div className="relative rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 aspect-[4/3] bg-[#12304A]-100">
+              <div className="relative rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 aspect-[4/3] bg-slate-100">
                 <Image
                   src="/Trim_Rec.jpeg"
                   alt="Trim Medical Centre Reception Area"
                   width={900}
                   height={675}
+                  quality={75}
+                  sizes="(max-width: 1024px) 100vw, 50vw"
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -488,15 +518,14 @@ export default function Home() {
                 key={idx}
                 className="reveal-on-scroll group bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-2xs clinical-card flex flex-col"
               >
-                <div className="relative h-56 w-full overflow-hidden bg-[#12304A]-100">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                <div className="relative h-56 w-full overflow-hidden bg-slate-100">
+                  <Image
                     src={gen.image}
                     alt={gen.alt}
                     width={600}
                     height={400}
-                    loading="lazy"
-                    decoding="async"
+                    quality={75}
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-3 py-1 rounded-full text-sm font-semibold text-cyan-700 border border-cyan-100 shadow-2xs">
@@ -653,12 +682,14 @@ export default function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left: Clinic Entrance Photograph */}
             <div className="reveal-on-scroll lg:col-span-5">
-              <div className="relative h-full min-h-[280px] rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-[#12304A]-100">
+              <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[280px] rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-100">
                 <Image
                   src="/images/clinic-entrance.jpg"
                   alt="Trim Medical Centre Entrance at 1282 Trim Road"
                   width={800}
                   height={600}
+                  quality={75}
+                  sizes="(max-width: 1024px) 100vw, 42vw"
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-3 left-3 bg-[#12304A]/90 backdrop-blur-xs text-white px-3.5 py-1.5 rounded-lg text-sm font-medium">

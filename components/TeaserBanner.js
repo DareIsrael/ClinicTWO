@@ -5,12 +5,14 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { dashboardService } from "@/services/dashboardService";
 
-const TeaserBanner = () => {
-  const [teaser, setTeaser] = useState(null);
-  const [loading, setLoading] = useState(true);
+const TeaserBanner = ({ initialTeaser }) => {
+  const hasInitial = initialTeaser !== undefined;
+  const [teaser, setTeaser] = useState(hasInitial ? initialTeaser : null);
+  const [loading, setLoading] = useState(!hasInitial);
   const [dismissed, setDismissed] = useState(false);
 
   useEffect(() => {
+    if (hasInitial) return;
     let isMounted = true;
     dashboardService
       .getTeasers(false)
@@ -31,7 +33,7 @@ const TeaserBanner = () => {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [hasInitial]);
 
   if (loading || !teaser || dismissed) {
     return null;
