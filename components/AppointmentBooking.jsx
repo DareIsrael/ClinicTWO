@@ -1,10 +1,11 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function AppointmentBooking() {
   const { t } = useLanguage();
+  const isInitialLoad = useRef(true);
 
   // State management
   const [step, setStep] = useState(1);
@@ -88,6 +89,14 @@ export default function AppointmentBooking() {
       setError("Failed to load clinic information. Please try again.");
     } finally {
       setLoading(false);
+      // Scroll to top after initial data load to fix iOS Safari scroll position
+      // when DOM height changes from loading spinner to full content
+      if (isInitialLoad.current) {
+        isInitialLoad.current = false;
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        });
+      }
     }
   };
 
@@ -105,6 +114,14 @@ export default function AppointmentBooking() {
       setAvailableSlots([]);
     } finally {
       setLoading(false);
+      // Scroll to top after initial data load to fix iOS Safari scroll position
+      // when DOM height changes from loading spinner to full content
+      if (isInitialLoad.current) {
+        isInitialLoad.current = false;
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        });
+      }
     }
   };
 
@@ -216,6 +233,14 @@ export default function AppointmentBooking() {
       setError("Failed to book appointment. Please try again.");
     } finally {
       setLoading(false);
+      // Scroll to top after initial data load to fix iOS Safari scroll position
+      // when DOM height changes from loading spinner to full content
+      if (isInitialLoad.current) {
+        isInitialLoad.current = false;
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        });
+      }
     }
   };
 
