@@ -1,0 +1,261 @@
+Hi Dare,
+
+Hope you're well.
+
+We would like to proceed with a redesign of the Trim Medical Centre website to improve its overall appearance, functionality, patient experience and ease of navigation, particularly as we welcome more family physicians and grow our patient base.
+
+We would like the website to be modern, professional, warm and visually appealing, with a similar standard to the St Mary Rideau Family Clinic website while maintaining Trim's own brand identity.
+
+I have attached some website prototypes to provide guidance on the proposed layout, content and design direction. These are not rigid templates, and we are happy for you to exercise your creativity while retaining the key content and functionality.
+
+1. General Design and Navigation
+
+We would like to simplify the website navigation to the following five main pages:
+
+Home
+
+About Us
+
+Appointments
+
+Patient Information
+
+Contact Us
+
+Please ensure the following:
+
+Consistent use of our official logo and brand colors.
+
+Modern, clean layouts with good use of space.
+
+High-quality, diverse imagery representing families, children, adults and seniors from different ethnic backgrounds.
+
+Clear and prominent calls to action.
+
+Mobile-friendly design and easy navigation.
+
+A prominent "Book an Appointment" button across the website.
+
+2. Homepage
+
+The homepage should provide a welcoming introduction to the clinic and make it easy for patients to access our services.
+
+Please include:
+
+A welcoming main banner featuring family imagery.
+
+Prominent buttons for joining the family practice waitlist and booking appointments.
+
+An announcement that we look forward to welcoming another family physician this winter, without specifying a name or exact start date.
+
+Three clearly defined patient pathways:
+
+New patients looking for a family doctor.
+
+Existing patients looking to book an appointment.
+
+Patients seeking walk-in care.
+
+A brief introduction to Trim Medical Centre and our approach to patient care.
+
+Quick links to relevant patient information.
+
+A brief AI notice linking to the full notice on the Patient Information page.
+
+Clinic location, opening hours and contact information.
+
+Individual physician profiles and the detailed Our Services section should not be included on the homepage, as these will sit within the About Us page.
+
+3. About Us Page
+
+We would like to merge the existing About Us and Our Services pages into one comprehensive page.
+
+The page should include:
+
+An introduction to Trim Medical Centre.
+
+Our mission, vision and values.
+
+Our medical services, with brief descriptions and appropriate imagery.
+
+Our physicians and their professional biographies.
+
+A brief introduction to our clinical and administrative support team.
+
+Photographs of our clinic.
+
+Please refer to the attached prototype for the proposed content and layout.
+
+For Dr. Ahmad Bayaa, please display his full biography alongside a similar caricature like that od St Mary. His languages, patient acceptance status and relevant appointment links should also be clearly displayed.
+
+The physician section should be designed in a way that allows us to easily add more physicians as they join the clinic.
+
+I will attach photographs of our reception and clinic entrance for use on the website. 
+
+4. Appointments Page
+
+This page should be straightforward and functional, with three distinct appointment pathways.
+
+New Patients
+
+Provide a prominent link to our existing family practice waitlist.
+
+Briefly explain the registration and meet-and-greet process.
+
+Clarify that joining the waitlist does not automatically register a patient with a family physician.
+
+Existing Patients
+
+Display individual physician booking cards.
+
+Use illustrated physician characters similar in style to those on the St Mary website, rather than actual physician photographs.
+
+Clearly display each physician's name and individual booking button.
+
+Remind patients to book appointments only with the physician they are registered with.
+
+Dr. Bayaa's existing patient booking link is provided below:
+
+https://ocean.cognisantmd.com/online-booking/ebd1ccdc-7fe3-481e-acc3-b7455f15322e
+
+The layout should accommodate additional physician booking cards as our team grows.
+
+Walk-In Patients
+
+Please explain that walk-in appointments are subject to physician schedules and clinic capacity. Patients are welcome to visit the clinic in person during our opening hours without a prior appointment, although wait times may apply and same-day consultations are subject to availability.
+
+We should also be able to easily update walk-in availability and announcements as required.
+
+Please include a brief section on preparing for appointments, with a link to our clinic policies.
+
+5. Patient Information Page
+
+We would like to consolidate the existing Clinic Policies and Uninsured Services pages into one Patient Information page, alongside Frequently Asked Questions and the AI notice.
+
+The page should have four clearly defined sections:
+
+Clinic Policies
+
+Please migrate the existing clinic policies into this section, using expandable headings to make the information easier to navigate.
+
+Existing page:
+https://www.trimmedicalcentre.ca/policies
+
+Please note the following important updates:
+
+The fee for same-day cancellations and missed appointments (no-shows) is now $60, rather than $30.
+
+Patients should notify the clinic at least 24 hours before their appointment if they wish to cancel or reschedule.
+
+Patients can cancel or reschedule by calling 705-242-5090, emailing contact@trimmedicalcentre.ca or leaving a voicemail.
+
+Patients requiring prescription renewals should contact the clinic or book an appointment with their family physician.
+
+Please ensure these updates are reflected consistently across the website.
+
+Uninsured Services
+
+Please migrate the existing uninsured services and fee schedule into this section.
+
+Existing page:
+https://www.trimmedicalcentre.ca/uninsured-services
+
+We would like the fees to be presented in clearly categorized, easy-to-read tables, preferably with a search function. Patients should also be advised that they can contact the clinic for further information about applicable fees.
+
+Frequently Asked Questions (FAQs)
+
+Please use the revised FAQs in the attached prototype, covering:
+
+New patient registration.
+
+Family practice waitlist.
+
+Online appointment booking.
+
+Walk-in appointments and availability.
+
+Appointment cancellations and rescheduling.
+
+Prescription renewals.
+
+Test results and follow-up.
+
+OHIP coverage and uninsured services.
+
+The FAQs should be presented using expandable questions and answers.
+
+Use of AI in Patient Care
+
+Please retain the full AI notice currently published on our homepage within this section.
+
+A shorter version should remain on the homepage, with a link directing patients to the full notice on the Patient Information page.
+
+Please also ensure the existing Policies and Uninsured Services URLs redirect to their respective sections on the new page.
+
+6. Contact Us Page
+
+Please retain and improve the existing Contact Us page to include:
+
+Clinic address: 1282 Trim Road, Unit B, Orléans, ON K4A 3N3.
+
+Telephone: 705-242-5090.
+
+Email: contact@trimmedicalcentre.ca.
+
+Clinic opening hours.
+
+Google Maps integration and directions.
+
+Clinic entrance photograph.
+
+Relevant links to appointments and the family practice waitlist.
+
+Telephone numbers and email addresses should be clickable, particularly for mobile users.
+
+7. Website Functionality and Maintenance
+
+As the clinic continues to grow, it is important that we can easily manage and update the following without requiring a website redesign:
+
+Physician profiles and photographs.
+
+Individual physician booking links.
+
+New patient acceptance status.
+
+Walk-in availability.
+
+Clinic announcements and opening hours.
+
+Clinic policies.
+
+Uninsured service fees.
+
+Frequently Asked Questions.
+
+Please ensure our existing waitlist link remains functional, as this is already being used on our printed promotional materials and QR codes.
+
+Attachments
+
+I have included the following for your reference:
+
+Homepage prototype.
+
+About Us page prototype.
+
+Appointments page prototype.
+
+Patient Information page prototype.
+
+Clinic reception photograph.
+
+Clinic entrance photograph.
+
+The prototypes are intended to provide guidance on the content, structure, functionality and overall design direction. Please use appropriate, high-quality imagery to bring the website to life.
+
+Kindly review the requirements and let me know the estimated timeline, associated cost and any additional information you require from us.
+
+I would also appreciate reviewing the initial homepage design before proceeding with the remaining pages to ensure we are aligned on the overall design direction.
+
+Thank you.
+
+Kind regards,

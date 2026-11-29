@@ -2,18 +2,28 @@
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Poppins } from "next/font/google";
+// import { Poppins } from "next/font/google";
+import { Roboto_Condensed } from "next/font/google";
 import SessionProvider from "@/components/SessionProvider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
 
 // Import Poppins font
-const poppins = Poppins({
+// const poppins = Poppins({
+//   subsets: ["latin"],
+//   weight: ["300", "400", "500", "600", "700"],
+//   display: "swap",
+//   adjustFontFallback: true,
+//   variable: "--font-poppins",
+// });
+
+
+const robotoCondensed = Roboto_Condensed({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: "variable",
+  style: ["normal", "italic"],
+  variable: "--font-roboto-condensed",
   display: "swap",
-  adjustFontFallback: true,
-  variable: "--font-poppins",
 });
 
 // Metadata
@@ -24,7 +34,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={poppins.variable}>
+    <html lang="en" className={robotoCondensed.variable}>
       <head>
         {/* Favicon */}
         <link rel="icon" href="/TrimLOGO11.svg" />
@@ -43,7 +53,7 @@ export default function RootLayout({ children }) {
         {/* Prevent layout shifts on mobile */}
         <meta name="format-detection" content="telephone=no" />
       </head>
-      <body className={`${poppins.className} antialiased`}>
+      <body className={`${robotoCondensed.className} antialiased`}>
         <SessionProvider>
           <LanguageProvider>
             <Navbar />

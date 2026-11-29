@@ -236,7 +236,7 @@ const WaitlistDetailModal = ({ entry, onClose, onStatusChange }) => {
         <div className="p-5 bg-slate-50 border-t border-slate-200 flex justify-end gap-3 rounded-b-xl">
           <button
             onClick={onClose}
-            className="px-5 py-2 text-sm font-bold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition duration-200 shadow-sm"
+            className="px-5 py-2 text-sm font-bold text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-100 hover:text-[#12304A] transition duration-200 shadow-sm"
           >
             Close Sheet
           </button>

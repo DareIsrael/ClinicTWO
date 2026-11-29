@@ -42,7 +42,7 @@ const Announcements = () => {
       case "update":
         return "bg-cyan-600";
       default:
-        return "bg-cyan-800";
+        return "bg-cyan-600";
     }
   };
 
@@ -146,7 +146,7 @@ const Announcements = () => {
                 display: "inline-block",
               }}
             >
-              <span className="text-white text-sm font-medium mx-2">
+              <span className="text-white text-base font-medium mx-2">
                 {scrollingText}
               </span>
             </div>

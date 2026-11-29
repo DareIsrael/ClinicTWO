@@ -1,15 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  --primary: #0891B2;
-  --primary-dark: #0891B2;
-  --primary-light: #d5e5e9;
-  --text-main: #111827;
-  --text-secondary: #4b5563;
+  --primary: #0891b2;
+  --primary-dark: #0e7490;
+  --primary-light: #ecfeff;
+  --navy: #0f172a;
+  --text-main: #0f172a;
+  --text-secondary: #475569;
   --bg-main: #ffffff;
-  --bg-soft: #d5e5e9;
+  --bg-soft: #f8fafc;
   --background: #ffffff;
-  --foreground: #111827;
+  --foreground: #0f172a;
 }
 
 @theme inline {
@@ -26,18 +27,20 @@
   --font-mono: var(--font-geist-mono);
 }
 
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
 /* Remove dark mode preference - we want consistent light mode for healthcare */
 body {
   background: var(--bg-main);
   color: var(--text-main);
-  font-family: var(--font-poppins), system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-family: var(--font-roboto-condensed), system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-/* Smooth scrolling for anchor links */
-html {
-  scroll-behavior: smooth;
 }
 
 /* Focus styles for accessibility */
@@ -354,7 +357,7 @@ a, button {
 .dark-theme-active .bg-cyan-50,
 .dark-theme-active .bg-gray-50,
 .dark-theme-active .bg-gray-100,
-.dark-theme-active .bg-slate-50 {
+.dark-theme-active .bg-cyan-50 {
   background-color: #0f172a !important;
   color: #f1f5f9 !important;
   border-color: #334155 !important;

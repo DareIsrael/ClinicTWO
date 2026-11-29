@@ -33,16 +33,7 @@ const TeaserBanner = () => {
     };
   }, []);
 
-  if (loading) {
-    return (
-      <div
-        className="min-h-[148px] sm:min-h-[88px]"
-        aria-hidden="true"
-      />
-    );
-  }
-
-  if (!teaser || dismissed) {
+  if (loading || !teaser || dismissed) {
     return null;
   }
 
@@ -53,7 +44,7 @@ const TeaserBanner = () => {
       teaser.buttonLink.startsWith("https://"));
 
   return (
-    <div className="relative overflow-hidden rounded-xl shadow-md border border-cyan-700 bg-cyan-600 text-white">
+    <div className="relative overflow-hidden rounded-2xl shadow-xs border border-cyan-700/60 bg-cyan-600 text-white mb-4">
       <div className="relative px-5 py-4 sm:px-6 sm:py-4.5 pr-11 sm:pr-14">
         {/* Dismiss button */}
         <button
@@ -99,16 +90,16 @@ const TeaserBanner = () => {
 
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 mb-1">
-                <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold uppercase tracking-wider bg-white/20 text-white border border-white/30">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded text-sm font-semibold uppercase tracking-wider bg-white/20 text-white border border-white/30">
                   Announcement
                 </span>
                 {teaser.headline && (
-                  <h3 className="text-white text-base sm:text-lg font-bold tracking-tight">
+                  <h3 className="text-white text-lg sm:text-xl font-bold tracking-tight">
                     {teaser.headline}
                   </h3>
                 )}
               </div>
-              <p className="text-cyan-50 text-sm sm:text-base font-medium leading-relaxed">
+              <p className="text-cyan-50 text-base sm:text-lg font-medium leading-relaxed">
                 {teaser.message}
               </p>
             </div>
