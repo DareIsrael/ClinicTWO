@@ -203,6 +203,33 @@ export default function AboutPage() {
         "Outside of medicine, he enjoys spending time with his family, strength training, cycling, and maintaining an active lifestyle.",
       ],
     },
+    {
+      id: "dr-nnamdi-ekpunobi",
+      name: "Dr. Nnamdi Ekpunobi",
+      role: "Family Physician",
+      image: "/images/dr-nnamdi-ekpunobi.jpg",
+      waitlistHref: "/waitlist",
+      qualifications: [
+        "MBBS",
+        "Diploma in Paediatrics (RCPI)",
+        "MRCGP",
+        "CCFP",
+      ],
+      interestsTitle: "Special Interests",
+      interests: [
+        "Men’s health",
+        "Chronic disease management",
+        "Preventive medicine",
+        "Minor operations",
+      ],
+      bio: [
+        "Dr Nnamdi Ekpunobi is a qualified family physician with more than 10 years’ clinical experience. He has worked across both primary and secondary care.",
+        "He completed GP training in the United Kingdom and gained experience in Care of the Elderly, Obstetrics & Gynaecology, Paediatrics, Acute Medicine, and General Practice.",
+        "Dr Ekpunobi is committed to holistic, compassionate, patient-centred care and manages both short- and long-term conditions with skill.",
+        "He is interested in preventive healthcare, using health promotion to support patients in achieving their long-term health goals.",
+        "Known for his friendly manner and excellent bedside skills, Dr Ekpunobi strives for clinical excellence in the day-to-day management of his patients. He works closely with multidisciplinary teams to deliver safe, high-quality, personalised care to patients of all ages.",
+      ],
+    },
   ];
 
   return (
@@ -476,72 +503,99 @@ export default function AboutPage() {
                 className="reveal-on-scroll bg-white rounded-2xl p-6 sm:p-8 lg:p-10 border border-slate-200/80 shadow-xs"
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-                  {/* Left Sidebar: Illustrated Character, Languages, Status & Booking Links */}
-                  <div className="lg:col-span-4 bg-[#12304A]-50 border border-slate-200/80 rounded-2xl p-6 flex flex-col items-center text-center">
-                    <DoctorAvatar
-                      variant={doc.avatarVariant}
-                      className="w-40 h-44 sm:w-48 sm:h-52 mb-4"
-                    />
-
-                    <div className="space-y-2 w-full">
-                      <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">
-                        {/* <span className="w-2 h-2 rounded-full bg-cyan-600"></span> */}
-                        <span>{doc.status}</span>
+                  {/* Left Sidebar: Physician Photo/Avatar, Languages, Status & Booking Links */}
+                  <div className="lg:col-span-4 bg-slate-50 border border-slate-200/80 rounded-2xl p-6 flex flex-col items-center text-center">
+                    {doc.image ? (
+                      <div className="w-44 h-52 sm:w-52 sm:h-64 mb-4 rounded-2xl overflow-hidden border border-slate-200/80 bg-white shadow-2xs">
+                        <Image
+                          src={doc.image}
+                          alt={doc.name}
+                          width={416}
+                          height={512}
+                          sizes="(max-width: 1024px) 208px, 240px"
+                          quality={85}
+                          className="w-full h-full object-cover object-top"
+                        />
                       </div>
+                    ) : (
+                      <DoctorAvatar
+                        variant={doc.avatarVariant}
+                        className="w-40 h-44 sm:w-48 sm:h-52 mb-4"
+                      />
+                    )}
 
-                      <p className="text-base font-semibold text-[#12304A]">
-                        Languages:{" "}
-                        <span className="text-cyan-700">{doc.languages}</span>
-                      </p>
-                    </div>
+                    {(doc.status || doc.languages) && (
+                      <div className="space-y-2 w-full">
+                        {doc.status && (
+                          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold bg-cyan-50 text-cyan-800 border border-cyan-200">
+                            <span>{doc.status}</span>
+                          </div>
+                        )}
+
+                        {doc.languages && (
+                          <p className="text-base font-semibold text-[#12304A]">
+                            Languages:{" "}
+                            <span className="text-cyan-700">
+                              {doc.languages}
+                            </span>
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     {/* Action Buttons */}
-                    <div className="w-full space-y-2.5 mt-5 pt-5 border-t border-slate-200/80">
-                      <Link
-                        href={doc.waitlistHref}
-                        className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-base shadow-2xs transition-colors"
-                      >
-                        <span>Join Our Waitlist</span>
-                        <svg
-                          className="w-4 h-4"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 5l7 7-7 7"
-                          />
-                        </svg>
-                      </Link>
+                    {(doc.waitlistHref || doc.existingBookingHref) && (
+                      <div className="w-full space-y-2.5 mt-5 pt-5 border-t border-slate-200/80">
+                        {doc.waitlistHref && (
+                          <Link
+                            href={doc.waitlistHref}
+                            className="inline-flex items-center justify-center w-full gap-2 px-4 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-base shadow-2xs transition-colors"
+                          >
+                            <span>Join Our Waitlist</span>
+                            <svg
+                              className="w-4 h-4"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M9 5l7 7-7 7"
+                              />
+                            </svg>
+                          </Link>
+                        )}
 
-                      <a
-                        href={doc.existingBookingHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-cyan-700 border border-cyan-200 font-semibold text-base transition-colors"
-                      >
-                        <span>Existing Patient Booking</span>
-                        <svg
-                          className="w-3.5 h-3.5"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                          />
-                        </svg>
-                      </a>
-                    </div>
+                        {doc.existingBookingHref && (
+                          <a
+                            href={doc.existingBookingHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-cyan-50 text-cyan-700 border border-cyan-200 font-semibold text-base transition-colors"
+                          >
+                            <span>Existing Patient Booking</span>
+                            <svg
+                              className="w-3.5 h-3.5"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                              />
+                            </svg>
+                          </a>
+                        )}
+                      </div>
+                    )}
                   </div>
 
-                  {/* Right Column: Full Biography & Clinical Interests */}
+                  {/* Right Column: Full Biography, Qualifications & Clinical Interests */}
                   <div className="lg:col-span-8 space-y-4">
                     <div>
                       <span className="text-sm font-semibold uppercase tracking-wider text-cyan-700">
@@ -558,11 +612,30 @@ export default function AboutPage() {
                       ))}
                     </div>
 
+                    {/* Qualifications */}
+                    {doc.qualifications && doc.qualifications.length > 0 && (
+                      <div className="pt-4 border-t border-slate-100">
+                        <p className="text-sm font-bold uppercase tracking-wider text-[#12304A] mb-2.5">
+                          Qualifications
+                        </p>
+                        <div className="flex flex-wrap gap-2">
+                          {doc.qualifications.map((qual, qIdx) => (
+                            <span
+                              key={qIdx}
+                              className="px-3 py-1 rounded-lg bg-slate-100 text-[#12304A] border border-slate-200/80 text-sm font-semibold"
+                            >
+                              {qual}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
                     {/* Clinical Interests Tags */}
                     {doc.interests && doc.interests.length > 0 && (
                       <div className="pt-4 border-t border-slate-100">
                         <p className="text-sm font-bold uppercase tracking-wider text-[#12304A] mb-2.5">
-                          Areas of Clinical Interest
+                          {doc.interestsTitle || "Areas of Clinical Interest"}
                         </p>
                         <div className="flex flex-wrap gap-2">
                           {doc.interests.map((interest, iIdx) => (

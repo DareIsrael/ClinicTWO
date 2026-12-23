@@ -206,7 +206,7 @@ export default function WaitlistPage() {
       <div className="bg-white border-b border-slate-200/80 py-12 sm:py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="inline-flex items-center gap-2 bg-cyan-50 border border-cyan-200/80 px-3.5 py-1.5 rounded-full mb-4">
-            <span className="w-2 h-2 bg-cyan-600 rounded-full"></span>
+            {/* <span className="w-2 h-2 bg-cyan-600 rounded-full"></span> */}
             <span className="text-sm font-semibold text-cyan-700 uppercase tracking-widest">
               New Patient Registration
             </span>
