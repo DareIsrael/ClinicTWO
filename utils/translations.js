@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     // Topbar & Navbar & Footer
-    address: "1282 Trim Rd, Unit B, Orleans, ON K4A 3N3",
+    address: "1280 Trim Rd, Unit B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -124,11 +124,13 @@ export const translations = {
       "Outside of medicine, he enjoys spending time with his family, strength training, cycling, and maintaining an active lifestyle.",
     about_dr_location: "",
     about_cred_medical_degree: "Medical Degree",
-    about_cred_medical_degree_val: "MBBS - Bachelor of Medicine, Bachelor of Surgery",
+    about_cred_medical_degree_val:
+      "MBBS - Bachelor of Medicine, Bachelor of Surgery",
     about_cred_public_health: "Public Health",
     about_cred_public_health_val: "MPH - Master of Public Health",
     about_cred_uk: "UK Certification",
-    about_cred_uk_val: "MRCGP - Member of Royal College of General Practitioners",
+    about_cred_uk_val:
+      "MRCGP - Member of Royal College of General Practitioners",
     about_cred_ca: "Canadian Certification",
     about_cred_ca_val: "CCFP - College of Family Physicians of Canada",
     about_mission_title: "Our Mission",
@@ -204,8 +206,7 @@ export const translations = {
     uninsured_questions_content:
       "If you're unsure whether something is covered by OHIP or subject to an uninsured fee, please ask our team.",
     uninsured_cta_title: "Need Clarification About Fees?",
-    uninsured_cta_text:
-      "",
+    uninsured_cta_text: "",
 
     // Waitlist Page
     waitlist_title: "Join Our Waitlist",
@@ -255,8 +256,7 @@ export const translations = {
 
     // Book Appointment Page
     book_title: "Book Appointment",
-    book_subtitle:
-      "Schedule a visit with our healthcare team",
+    book_subtitle: "Schedule a visit with our healthcare team",
     step_select_slot: "1. Select Date & Time",
     step_patient_info: "2. Patient Information",
     step_confirmation: "3. Confirmation",
@@ -334,7 +334,7 @@ export const translations = {
 
   fr: {
     // Topbar & Navbar & Footer
-    address: "1282 Trim Rd, Unité B, Orleans, ON K4A 3N3",
+    address: "1280 Trim Rd, Unité B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -460,11 +460,13 @@ export const translations = {
       "En dehors de la médecine, il aime passer du temps avec sa famille, pratiquer l'entraînement musculaire, le cyclisme et maintenir un mode de vie actif.",
     about_dr_location: "",
     about_cred_medical_degree: "Diplôme de médecine",
-    about_cred_medical_degree_val: "MBBS - Baccalauréat en médecine et en chirurgie",
+    about_cred_medical_degree_val:
+      "MBBS - Baccalauréat en médecine et en chirurgie",
     about_cred_public_health: "Santé publique",
     about_cred_public_health_val: "MPH - Maîtrise en santé publique",
     about_cred_uk: "Certification britannique",
-    about_cred_uk_val: "MRCGP - Membre du Royal College of General Practitioners",
+    about_cred_uk_val:
+      "MRCGP - Membre du Royal College of General Practitioners",
     about_cred_ca: "Certification canadienne",
     about_cred_ca_val: "CCMF - Collège des médecins de famille du Canada",
     about_mission_title: "Notre mission",
@@ -473,7 +475,8 @@ export const translations = {
     about_commitment_title: "Notre engagement",
     about_commitment_1: "Des soins personnalisés pour chaque patient",
     about_commitment_2: "Une pratique médicale fondée sur des preuves",
-    about_commitment_3: "La continuité des soins à travers des relations à long terme",
+    about_commitment_3:
+      "La continuité des soins à travers des relations à long terme",
     about_vision_title: "Notre vision",
     about_vision_text:
       "Offrir des soins médicaux familiaux attentionnés, efficaces et de haute qualité à Orleans — alliant technologie moderne, service premium et soins accessibles. Nous croyons que chaque famille mérite des soins de confiance — des soins qui grandissent avec elle et soutiennent sa santé à chaque étape de la vie.",
@@ -673,7 +676,7 @@ export const translations = {
 
   de: {
     // Topbar & Navbar & Footer
-    address: "1282 Trim Rd, Unit B, Orleans, ON K4A 3N3",
+    address: "1280 Trim Rd, Unit B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -726,8 +729,7 @@ export const translations = {
     service_preventive_desc:
       "Regelmäßige Untersuchungen, Impfungen und Gesundheits-Screenings",
     service_sick_notes: "Atteste & Krankmeldungen",
-    service_sick_notes_desc:
-      "Atteste für Schule, Universität und Arbeit",
+    service_sick_notes_desc: "Atteste für Schule, Universität und Arbeit",
     service_sti: "STI-Tests",
     service_sti_desc: "Vertrauliche und präzise Tests",
     service_wsib: "WSIB-Formulare",
@@ -801,7 +803,8 @@ export const translations = {
     about_cred_public_health: "Öffentliche Gesundheit",
     about_cred_public_health_val: "MPH - Master in Public Health",
     about_cred_uk: "Britische Zertifizierung",
-    about_cred_uk_val: "MRCGP - Mitglied des Royal College of General Practitioners",
+    about_cred_uk_val:
+      "MRCGP - Mitglied des Royal College of General Practitioners",
     about_cred_ca: "Kanadische Zertifizierung",
     about_cred_ca_val: "CCFP - College of Family Physicians of Canada",
     about_mission_title: "Unsere Mission",
@@ -810,7 +813,8 @@ export const translations = {
     about_commitment_title: "Unser Versprechen",
     about_commitment_1: "Individuelle Betreuung für jeden Patienten",
     about_commitment_2: "Evidenzbasierte medizinische Praxis",
-    about_commitment_3: "Kontinuität der Versorgung durch langfristige Beziehungen",
+    about_commitment_3:
+      "Kontinuität der Versorgung durch langfristige Beziehungen",
     about_vision_title: "Unsere Vision",
     about_vision_text:
       "Einfühlsame, effiziente und hochwertige hausärztliche Versorgung in Orleans zu bieten — mit moderner Technologie, erstklassigem Service und zugänglicher Betreuung. Wir glauben, dass jede Familie Vertrauen in ihre Gesundheitsversorgung verdient — eine Versorgung, die mit ihr wächst und ihre Gesundheit in jeder Lebensphase unterstützt.",
@@ -1005,7 +1009,7 @@ export const translations = {
 
   es: {
     // Topbar & Navbar & Footer
-    address: "1282 Trim Rd, Unidad B, Orleans, ON K4A 3N3",
+    address: "1280 Trim Rd, Unidad B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -1135,7 +1139,8 @@ export const translations = {
     about_cred_public_health: "Salud Pública",
     about_cred_public_health_val: "MPH - Maestría en Salud Pública",
     about_cred_uk: "Certificación Británica",
-    about_cred_uk_val: "MRCGP - Miembro del Royal College of General Practitioners",
+    about_cred_uk_val:
+      "MRCGP - Miembro del Royal College of General Practitioners",
     about_cred_ca: "Certificación Canadiense",
     about_cred_ca_val: "CCFP - Colegio de Médicos de Familia de Canadá",
     about_mission_title: "Nuestra misión",
@@ -1144,7 +1149,8 @@ export const translations = {
     about_commitment_title: "Nuestro compromiso",
     about_commitment_1: "Atención personalizada para cada paciente",
     about_commitment_2: "Práctica médica basada en evidencia",
-    about_commitment_3: "Continuidad de la atención a través de relaciones a largo plazo",
+    about_commitment_3:
+      "Continuidad de la atención a través de relaciones a largo plazo",
     about_vision_title: "Nuestra visión",
     about_vision_text:
       "Brindar atención médica familiar compasiva, eficiente y de alta calidad en Orleans — combinando tecnología moderna, servicio premium y atención accesible. Creemos que cada familia merece una atención en la que pueda confiar — una atención que crezca con ella y apoye su salud en cada etapa de la vida.",

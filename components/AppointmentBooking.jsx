@@ -693,7 +693,7 @@ export default function AppointmentBooking() {
                       Trim Medical Centre
                       <br />
                       <span className="font-normal text-slate-600">
-                        1282 Trim Rd, Unit B, Orléans, ON
+                        1280 Trim Rd, Unit B, Orléans, ON
                       </span>
                     </p>
                   </div>
@@ -1024,7 +1024,7 @@ export default function AppointmentBooking() {
                   <div className="flex justify-between">
                     <span className="text-slate-500">Location</span>
                     <span className="font-semibold text-[#12304A]">
-                      1282 Trim Rd, Unit B, Orléans
+                      1280 Trim Rd, Unit B, Orléans
                     </span>
                   </div>
                 </div>

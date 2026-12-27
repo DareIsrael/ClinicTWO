@@ -249,7 +249,7 @@
 
 //           <div style="text-align: center; color: #666; font-size: 14px;">
 //             <p>Trim Medical Centre<br>
-//              1282 Trim Rd, Unit B, Orleans, ON K4A 3N3<br>
+//              1280 Trim Rd, Unit B, Orleans, ON K4A 3N3<br>
 //             Phone: (613) 301-8805 | Email: contact@trimmedicalcentre.ca</p>
 
 //             <p style="font-size: 12px; color: #999;">
@@ -304,13 +304,17 @@ export async function POST(request) {
       return NextResponse.json(
         {
           success: false,
-          message: "First name, last name, email, and referral source are required",
+          message:
+            "First name, last name, email, and referral source are required",
         },
         { status: 400 },
       );
     }
 
-    if (howDidYouHearAboutUs === "Other" && !howDidYouHearAboutUsOther?.trim()) {
+    if (
+      howDidYouHearAboutUs === "Other" &&
+      !howDidYouHearAboutUsOther?.trim()
+    ) {
       return NextResponse.json(
         { success: false, message: "Please specify how you heard about us" },
         { status: 400 },
@@ -323,8 +327,18 @@ export async function POST(request) {
 
     // Check for duplicate: same firstName + lastName + email (case-insensitive)
     const existingEntry = await Waitlist.findOne({
-      firstName: { $regex: new RegExp(`^${userFirstName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') },
-      lastName: { $regex: new RegExp(`^${userLastName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`, 'i') },
+      firstName: {
+        $regex: new RegExp(
+          `^${userFirstName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+          "i",
+        ),
+      },
+      lastName: {
+        $regex: new RegExp(
+          `^${userLastName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}$`,
+          "i",
+        ),
+      },
       email: userEmail,
     });
 
@@ -358,7 +372,9 @@ export async function POST(request) {
       postalCode,
       howDidYouHearAboutUs,
       howDidYouHearAboutUsOther:
-        howDidYouHearAboutUs === "Other" ? howDidYouHearAboutUsOther.trim() : "",
+        howDidYouHearAboutUs === "Other"
+          ? howDidYouHearAboutUsOther.trim()
+          : "",
       status: "Active",
     });
 
@@ -372,7 +388,8 @@ export async function POST(request) {
 
     return NextResponse.json({
       success: true,
-      message: "Successfully joined waitlist! We will contact you when spots become available.",
+      message:
+        "Successfully joined waitlist! We will contact you when spots become available.",
       data: {
         id: waitlistEntry._id,
         firstName: waitlistEntry.firstName,
@@ -385,7 +402,11 @@ export async function POST(request) {
     // Handle duplicate key error from DB compound index
     if (error.code === 11000) {
       return NextResponse.json(
-        { success: false, message: "This person is already on our waitlist with this email address." },
+        {
+          success: false,
+          message:
+            "This person is already on our waitlist with this email address.",
+        },
         { status: 400 },
       );
     }
@@ -441,7 +462,7 @@ async function sendWaitlistWelcomeEmail(waitlistEntry) {
           
           <div style="text-align: center; color: #666; font-size: 14px;">
             <p>Trim Medical Centre<br>
-            1282 Trim Rd, Unit B, Orleans, ON K4A 3N3<br>
+            1280 Trim Rd, Unit B, Orleans, ON K4A 3N3<br>
             Phone: (705) 242-5090 | Email: contact@trimmedicalcentre.ca</p>
             
             <p style="font-size: 12px; color: #999;">
@@ -462,4 +483,3 @@ async function sendWaitlistWelcomeEmail(waitlistEntry) {
     throw error;
   }
 }
-

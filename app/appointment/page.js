@@ -467,7 +467,7 @@ export default function BookAppointment() {
                 Check our online walk-in booking system for available time slots
                 before visiting the clinic, or visit us in person at{" "}
                 <strong className="text-slate-800">
-                  1282 Trim Road, Unit B, Orléans
+                  1280 Trim Road, Unit B, Orléans
                 </strong>{" "}
                 during opening hours.
               </p>

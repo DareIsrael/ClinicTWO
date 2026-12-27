@@ -196,7 +196,7 @@ Please also ensure the existing Policies and Uninsured Services URLs redirect to
 
 Please retain and improve the existing Contact Us page to include:
 
-Clinic address: 1282 Trim Road, Unit B, Orléans, ON K4A 3N3.
+Clinic address: 1280 Trim Road, Unit B, Orléans, ON K4A 3N3.
 
 Telephone: 705-242-5090.
 

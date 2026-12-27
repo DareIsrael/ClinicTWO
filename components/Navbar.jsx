@@ -45,7 +45,7 @@ export default function Navbar() {
           {/* Left: Address & Opening Hours */}
           <div className="flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1">
             <a
-              href="https://www.google.com/maps/search/?api=1&query=1282+Trim+Road+Orleans+Ottawa"
+              href="https://www.google.com/maps/search/?api=1&query=1280+Trim+Road+Orleans+Ottawa"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 text-slate-200 hover:text-cyan-300 transition-colors"
@@ -70,7 +70,7 @@ export default function Navbar() {
                 />
               </svg>
               <span className="font-medium">
-                1282 Trim Road, Unit B, Orléans, ON K4A 3N3
+                1280 Trim Road, Unit B, Orléans, ON K4A 3N3
               </span>
             </a>
 

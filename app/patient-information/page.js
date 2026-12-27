@@ -380,7 +380,7 @@ export default function PatientInformationPage() {
       category: "Location & Hours",
       question: "Where are you located and what are your hours?",
       answer:
-        "We are located at 1282 Trim Road, Unit B, Orléans, ON K4A 3N3. Our clinic hours are Monday to Friday, 9:00 AM – 5:00 PM.",
+        "We are located at 1280 Trim Road, Unit B, Orléans, ON K4A 3N3. Our clinic hours are Monday to Friday, 9:00 AM – 5:00 PM.",
     },
   ];
 

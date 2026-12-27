@@ -43,7 +43,7 @@ async function sendAppointmentConfirmationEmail(appointment) {
             
             <p><strong>Location:</strong><br>
             Trim Medical Centre<br>
-            1282 Trim Rd, Unit B, ,<br>
+            1280 Trim Rd, Unit B, ,<br>
             Orleans, ON K4A 3N3</p>
             
             <p><strong>Important Reminders:</strong></p>

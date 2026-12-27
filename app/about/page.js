@@ -3,7 +3,6 @@ import Link from "next/link";
 import DoctorAvatar from "@/components/DoctorAvatar";
 
 export default function AboutPage() {
-
   const coreValues = [
     "Compassion",
     "Respect & Inclusivity",
@@ -657,8 +656,6 @@ export default function AboutPage() {
         </div>
       </section>
 
-      
-
       {/* Clinical & Administrative Support Team */}
       <section className="py-12 sm:py-16 bg-white">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 text-center space-y-4">
@@ -736,7 +733,7 @@ export default function AboutPage() {
                   Our clinic entrance
                 </h3>
                 <p className="text-slate-500 text-base mt-0.5">
-                  Conveniently located at 1282 Trim Road, Unit B in Orléans with
+                  Conveniently located at 1280 Trim Road, Unit B in Orléans with
                   accessible ground-level entry.
                 </p>
               </div>

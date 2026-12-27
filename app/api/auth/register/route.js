@@ -155,7 +155,7 @@ async function sendWelcomeEmail(user) {
           
           <div style="text-align: center; color: #666; font-size: 14px;">
             <p>Trim Medical Centre<br>
-             1282 Trim Rd, Unit B, Orleans, ON K4A 3N3<br>
+             1280 Trim Rd, Unit B, Orleans, ON K4A 3N3<br>
             Phone: (705) 242-5090 | Email: contact@trimmedicalcentre.ca</p>
             
             <p style="font-size: 12px; color: #999;">
