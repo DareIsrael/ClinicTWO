@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import DoctorAvatar from "@/components/DoctorAvatar";
 
@@ -8,10 +9,19 @@ export default function BookAppointment() {
       id: "dr-ahmad-bayaa",
       name: "Dr. Ahmad Bayaa",
       subtitle: "Family Physician · Registered patients only",
-      languages: "English & Arabic",
+      badge: "English & Arabic",
       avatarVariant: "bayaa",
       bookingUrl:
         "https://ocean.cognisantmd.com/online-booking/ebd1ccdc-7fe3-481e-acc3-b7455f15322e",
+      available: true,
+    },
+    {
+      id: "dr-nnamdi-ekpunobi",
+      name: "Dr. Nnamdi Ekpunobi",
+      subtitle: "Family Physician · Online booking coming soon",
+      badge: "MBBS · MRCGP · CCFP",
+      image: "/images/dr-nnamdi-ekpunobi.jpg",
+      waitlistHref: "/waitlist",
       available: true,
     },
   ];
@@ -294,15 +304,31 @@ export default function BookAppointment() {
                 key={doc.id}
                 className="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200/80 shadow-2xs clinical-card flex flex-col sm:flex-row items-center gap-6"
               >
-                <DoctorAvatar
-                  variant={doc.avatarVariant}
-                  className="w-28 h-32 sm:w-32 sm:h-36 flex-shrink-0"
-                />
+                {doc.image ? (
+                  <div className="w-28 h-32 sm:w-32 sm:h-36 flex-shrink-0 rounded-2xl overflow-hidden border border-slate-200/80 bg-white">
+                    <Image
+                      src={doc.image}
+                      alt={doc.name}
+                      width={256}
+                      height={288}
+                      sizes="128px"
+                      quality={85}
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                ) : (
+                  <DoctorAvatar
+                    variant={doc.avatarVariant}
+                    className="w-28 h-32 sm:w-32 sm:h-36 flex-shrink-0"
+                  />
+                )}
 
                 <div className="flex-1 text-center sm:text-left space-y-2.5 w-full">
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-cyan-50 text-cyan-700 border border-cyan-100">
-                    <span>{doc.languages}</span>
-                  </div>
+                  {doc.badge && (
+                    <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-sm font-semibold bg-cyan-50 text-cyan-700 border border-cyan-100">
+                      <span>{doc.badge}</span>
+                    </div>
+                  )}
                   <h3 className="text-2xl sm:text-3xl font-bold text-[#12304A]">
                     {doc.name}
                   </h3>
@@ -310,52 +336,53 @@ export default function BookAppointment() {
                     {doc.subtitle}
                   </p>
                   <div className="pt-2">
-                    <a
-                      href={doc.bookingUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-base shadow-2xs transition-colors"
-                    >
-                      <span>Book an appointment</span>
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
+                    {doc.bookingUrl ? (
+                      <a
+                        href={doc.bookingUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-base shadow-2xs transition-colors"
                       >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
-                        />
-                      </svg>
-                    </a>
+                        <span>Book an appointment</span>
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+                          />
+                        </svg>
+                      </a>
+                    ) : doc.waitlistHref ? (
+                      <Link
+                        href={doc.waitlistHref}
+                        className="inline-flex items-center justify-center w-full sm:w-auto gap-2 px-6 py-3 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-base shadow-2xs transition-colors"
+                      >
+                        <span>Join Our Waitlist</span>
+                        <svg
+                          className="w-4 h-4"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={2}
+                            d="M9 5l7 7-7 7"
+                          />
+                        </svg>
+                      </Link>
+                    ) : null}
                   </div>
                 </div>
               </div>
             ))}
-
-            {/* Upcoming Winter Physician Slot */}
-            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-dashed border-slate-300 flex flex-col sm:flex-row items-center gap-6">
-              <DoctorAvatar
-                variant="upcoming"
-                className="w-28 h-32 sm:w-32 sm:h-36 flex-shrink-0"
-              />
-              <div className="flex-1 text-center sm:text-left space-y-2">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-semibold bg-[#12304A]-100 text-slate-600">
-                  Joining This Winter
-                </span>
-                <h3 className="text-xl sm:text-2xl font-bold text-[#12304A]">
-                  Expanding Our Physician Team
-                </h3>
-                <p className="text-slate-600 text-base leading-relaxed">
-                  We look forward to welcoming another family physician this
-                  winter. Individual online booking will appear here as our team
-                  grows.
-                </p>
-              </div>
-            </div>
           </div>
 
           <div className="mt-6 bg-white rounded-xl p-4 border border-slate-200/80 flex items-start sm:items-center gap-3 text-sm sm:text-base text-slate-600">
