@@ -45,7 +45,7 @@ export default function WaitingListConfirmation() {
           {/* Footer */}
           <div className="mt-6 pt-4 border-t border-slate-100">
             <p className="text-xs text-slate-400 font-medium">
-              Trim Medical Centre • 1280 Trim Road, Unit B, Orléans
+              Trim Medical Centre • 1282 Trim Road, Unit B, Orléans
             </p>
           </div>
         </div>

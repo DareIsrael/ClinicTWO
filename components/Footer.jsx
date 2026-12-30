@@ -89,7 +89,7 @@ export default function Footer() {
               Contact &amp; Location
             </h4>
             <p className="leading-relaxed">
-              1280 Trim Road, Unit B
+              1282 Trim Road, Unit B
               <br />
               Orléans, ON K4A 3N3
             </p>
