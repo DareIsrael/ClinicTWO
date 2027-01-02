@@ -733,7 +733,7 @@ export default function AboutPage() {
                   Our clinic entrance
                 </h3>
                 <p className="text-slate-500 text-base mt-0.5">
-                  Conveniently located at 1280 Trim Road, Unit B in Orléans with
+                  Conveniently located at 1282 Trim Road, Unit B in Orléans with
                   accessible ground-level entry.
                 </p>
               </div>

@@ -87,7 +87,7 @@ export default function ContactPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {/* Visit Us */}
             <a
-              href="https://www.google.com/maps/search/?api=1&query=1280+Trim+Road+Orleans+Ottawa"
+              href="https://www.google.com/maps/search/?api=1&query=1282+Trim+Road+Orleans+Ottawa"
               target="_blank"
               rel="noopener noreferrer"
               className="group bg-white p-6 rounded-2xl text-center border border-slate-200/80 shadow-xs clinical-card block"
@@ -116,7 +116,7 @@ export default function ContactPage() {
               <h2 className="text-lg font-bold text-[#12304A] mb-1.5">
                 {t("contact_visit_us") || "Visit Us"}
               </h2>
-              <p className="text-slate-600 text-base">1280 Trim Road, Unit B</p>
+              <p className="text-slate-600 text-base">1282 Trim Road, Unit B</p>
               <p className="text-slate-600 text-base">Orléans, ON K4A 3N3</p>
               <span className="inline-block text-sm font-semibold text-cyan-600 mt-2.5 group-hover:text-cyan-700">
                 Get Directions →
@@ -408,13 +408,13 @@ export default function ContactPage() {
                     Our Clinic Entrance
                   </h3>
                   <span className="text-sm font-semibold text-cyan-700 bg-cyan-50 px-2.5 py-1 rounded-md border border-cyan-100">
-                    1280 Trim Road, Unit B
+                    1282 Trim Road, Unit B
                   </span>
                 </div>
                 <div className="relative rounded-xl overflow-hidden h-56 sm:h-64 w-full bg-slate-100">
                   <Image
                     src="/images/clinic-entrance.jpg"
-                    alt="Trim Medical Centre Entrance at 1280 Trim Road, Unit B"
+                    alt="Trim Medical Centre Entrance at 1282 Trim Road, Unit B"
                     width={800}
                     height={550}
                     quality={75}
@@ -431,7 +431,7 @@ export default function ContactPage() {
                     Map &amp; Directions
                   </h3>
                   <a
-                    href="https://www.google.com/maps/dir/?api=1&destination=1280+Trim+Rd+Orl%C3%A9ans+ON+K4A+3P7"
+                    href="https://www.google.com/maps/dir/?api=1&destination=1282+Trim+Rd+Orl%C3%A9ans+ON+K4A+3P7"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center text-cyan-600 hover:text-cyan-700 font-semibold text-sm sm:text-base transition-colors"
@@ -454,7 +454,7 @@ export default function ContactPage() {
                 </div>
                 <div className="rounded-xl overflow-hidden h-[260px] bg-[#12304A]-100 border border-slate-200/80">
                   <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.9693144595276!2d-75.48229282372449!3d45.490562671074414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce13bffd30622b%3A0x25df1a6495298a33!2s1280%20Trim%20Rd%2C%20Orl%C3%A9ans%2C%20ON%20K4A%203P7!5e0!3m2!1sen!2sca!4v1776962002053!5m2!1sen!2sca"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.9693144595276!2d-75.48229282372449!3d45.490562671074414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce13bffd30622b%3A0x25df1a6495298a33!2s1282%20Trim%20Rd%2C%20Orl%C3%A9ans%2C%20ON%20K4A%203P7!5e0!3m2!1sen!2sca!4v1776962002053!5m2!1sen!2sca"
                     width="100%"
                     height="260"
                     style={{ border: 0 }}

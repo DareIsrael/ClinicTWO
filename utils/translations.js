@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     // Topbar & Navbar & Footer
-    address: "1280 Trim Rd, Unit B, Orleans, ON K4A 3N3",
+    address: "1282 Trim Rd, Unit B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -334,7 +334,7 @@ export const translations = {
 
   fr: {
     // Topbar & Navbar & Footer
-    address: "1280 Trim Rd, Unité B, Orleans, ON K4A 3N3",
+    address: "1282 Trim Rd, Unité B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -676,7 +676,7 @@ export const translations = {
 
   de: {
     // Topbar & Navbar & Footer
-    address: "1280 Trim Rd, Unit B, Orleans, ON K4A 3N3",
+    address: "1282 Trim Rd, Unit B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",
@@ -1009,7 +1009,7 @@ export const translations = {
 
   es: {
     // Topbar & Navbar & Footer
-    address: "1280 Trim Rd, Unidad B, Orleans, ON K4A 3N3",
+    address: "1282 Trim Rd, Unidad B, Orleans, ON K4A 3N3",
     phone: "(705) 242-5090",
     email: "contact@trimmedicalcentre.ca",
     fax: "(705) 408-3177",

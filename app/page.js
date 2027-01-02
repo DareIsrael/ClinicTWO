@@ -679,7 +679,7 @@ export default async function Home() {
               <div className="relative aspect-[4/3] lg:aspect-auto lg:h-full min-h-[280px] rounded-2xl overflow-hidden shadow-xs border border-slate-200/80 bg-slate-100">
                 <Image
                   src="/images/clinic-entrance.jpg"
-                  alt="Trim Medical Centre Entrance at 1280 Trim Road"
+                  alt="Trim Medical Centre Entrance at 1282 Trim Road"
                   width={800}
                   height={600}
                   quality={75}
@@ -687,7 +687,7 @@ export default async function Home() {
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute bottom-3 left-3 bg-[#12304A]/90 backdrop-blur-xs text-white px-3.5 py-1.5 rounded-lg text-sm font-medium">
-                  1280 Trim Road, Unit B — Clinic Entrance
+                  1282 Trim Road, Unit B — Clinic Entrance
                 </div>
               </div>
             </div>
@@ -709,7 +709,7 @@ export default async function Home() {
                       Address
                     </p>
                     <p className="text-base font-semibold text-[#12304A] leading-relaxed">
-                      1280 Trim Road, Unit B
+                      1283 Trim Road, Unit B
                       <br />
                       Orléans, ON K4A 3N3
                     </p>
@@ -756,7 +756,7 @@ export default async function Home() {
               {/* Embedded Map Preview */}
               <div className="rounded-xl overflow-hidden h-[220px] bg-[#12304A]-100 border border-slate-200">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.9693144595276!2d-75.48229282372449!3d45.490562671074414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce13bffd30622b%3A0x25df1a6495298a33!2s1280%20Trim%20Rd%2C%20Orl%C3%A9ans%2C%20ON%20K4A%203P7!5e0!3m2!1sen!2sca!4v1776962002053!5m2!1sen!2sca"
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2796.9693144595276!2d-75.48229282372449!3d45.490562671074414!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4cce13bffd30622b%3A0x25df1a6495298a33!2s1282%20Trim%20Rd%2C%20Orl%C3%A9ans%2C%20ON%20K4A%203P7!5e0!3m2!1sen!2sca!4v1776962002053!5m2!1sen!2sca"
                   width="100%"
                   height="220"
                   style={{ border: 0 }}
@@ -770,7 +770,7 @@ export default async function Home() {
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
-                  href="https://www.google.com/maps/search/?api=1&query=1280+Trim+Road+Orleans+Ottawa"
+                  href="https://www.google.com/maps/search/?api=1&query=1282+Trim+Road+Orleans+Ottawa"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-semibold text-base transition-colors shadow-2xs"
