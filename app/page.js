@@ -709,7 +709,7 @@ export default async function Home() {
                       Address
                     </p>
                     <p className="text-base font-semibold text-[#12304A] leading-relaxed">
-                      1283 Trim Road, Unit B
+                      1282 Trim Road, Unit B
                       <br />
                       Orléans, ON K4A 3N3
                     </p>
